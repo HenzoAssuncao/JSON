@@ -1,0 +1,56 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+pre {
+  background: #f1f3f8;
+  padding: 14px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+nav a {
+  margin-right: 12px;
+}
+
+code {
+  background-color: #eeeeee;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  border-bottom: 2px solid #dddddd;
+  margin-bottom: 24px;
+}
+
+nav a {
+  display: inline-block;
+  padding: 10px 16px;
+  color: #555555;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #2f5bd8;
+}
+
+nav a.atual {
+  color: #2f5bd8;
+  border-bottom: 3px solid #2f5bd8;
+}
+
+ol li {
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+a {
+  word-break: break-word;
+}

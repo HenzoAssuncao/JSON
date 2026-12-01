@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  
+  <meta charset="UTF-8">
+  <title>JSON Parse</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">JSON</a>
+    <a href="syntax.html">JSON Syntax</a>
+    <a href="values.html">JSON Values</a>
+    <a href="parse.html" class="atual">JSON Parse</a>
+    <a href="stringify.html">JSON Stringify</a>
+    <a href="fontes.html">Fontes</a>
+</nav>
+
+  <h2>JSON Parse</h2>
+
+  <p>
+    <code>JSON.parse()</code> lê um texto no formato JSON e o converte em um
+    valor do JavaScript (objeto, array, string, número, booleano ou <code>null</code>). Esse processo é chamado de
+    <strong>desserialização</strong>.
+  </p>
+
+  <p>
+    Em outras palavras: o JSON chega como um texto comum, e o parse transforma esse texto em dados que o programa consegue usar.
+  </p>
+
+  <h3>Exemplo</h3>
+
+  <pre>
+const texto = '{"nome":"Ana","idade":20}';
+const pessoa = JSON.parse(texto);
+
+console.log(pessoa.nome);   // "Ana"
+console.log(pessoa.idade);  // 20
+  </pre>
+
+<p>
+    Antes do parse, <code>texto</code> é só uma sequência de caracteres. Depois,
+    <code>pessoa</code> é um objeto, e podemos acessar cada informação pelo nome, como <code>pessoa.nome</code>.
+</p>
+
+  <h3>Sintaxe</h3>
+
+  <p> <code>JSON.parse(texto, reviver)</code> </p>
+
+  <ul>
+    <li> <strong>texto:</strong> a string em formato JSON que será lida. </li>
+    <li> <strong>reviver (opcional):</strong> uma função que pode transformar cada valor durante a leitura. </li>
+  </ul>
+
+  <h3>Erros</h3>
+
+  <p>
+    Se o texto não seguir a sintaxe do JSON, o parse falha e gera um erro do
+    tipo <code>SyntaxError</code>. Os casos mais comuns são aspas simples,
+    vírgula sobrando no final e nomes sem aspas.
+  </p>
+
+<pre>
+try {
+  JSON.parse("{'nome': 'Ana'}");   // aspas simples: inválido
+} catch (erro) {
+  console.log(erro.name);          // "SyntaxError"
+}
+</pre>
+
+  <p>
+    O <code>try...catch</code> serve para tentar executar o código e, se der erro, tratar o problema sem quebrar o programa.
+  </p>
+
+  <h3>Atenção com números grandes</h3>
+
+  <p>
+    Números muito grandes podem perder precisão ao serem lidos, porque o
+    JavaScript os arredonda para o valor mais próximo que consegue
+    representar.
+  </p>
+
+  <h3>Relação com os outros conceitos</h3>
+
+  <p>
+    O parse só funciona com texto que siga a <strong>sintaxe</strong> do JSON
+    e produz os <strong>valores</strong> estudados nas abas anteriores. Ele é o
+    inverso do <code>JSON.stringify()</code>, que faz o caminho de volta
+    (objeto para texto).
+  </p>
+
+</body>
+</html>

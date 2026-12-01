@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  
+   <meta charset="UTF-8">
+  <title>JSON Stringify</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">JSON</a>
+    <a href="syntax.html">JSON Syntax</a>
+    <a href="values.html">JSON Values</a>
+    <a href="parse.html">JSON Parse</a>
+    <a href="stringify.html" class="atual">JSON Stringify</a>
+    <a href="fontes.html">Fontes</a>
+</nav>
+
+  <h2>JSON Stringify</h2>
+
+  <p>
+    <code>JSON.stringify()</code> faz o oposto do parse: converte um valor do
+    JavaScript em um texto (<em>string</em>) no formato JSON. Esse processo é
+    chamado de <strong>serialização</strong>. O texto gerado fica pronto para
+    ser enviado a um servidor ou guardado.
+  </p>
+
+  <h3>Exemplo</h3>
+
+  <pre>
+const pessoa = { nome: "Ana", idade: 20, ativa: true };
+const texto = JSON.stringify(pessoa);
+
+console.log(texto);        // {"nome":"Ana","idade":20,"ativa":true}
+console.log(typeof texto); // "string"
+  </pre>
+
+  <p>
+    Antes do stringify, <code>pessoa</code> é um objeto. Depois, <code>texto</code> é apenas uma sequência de caracteres, no formato JSON.
+  </p>
+
+  <h3>Sintaxe</h3>
+
+  <p><code>JSON.stringify(valor, replacer, space)</code></p>
+
+  <ul>
+    <li> <strong>valor:</strong> o que será convertido em texto JSON. </li>
+    <li> <strong>replacer (opcional):</strong> uma função ou lista de nomes que filtra ou altera o que entra no resultado. </li>
+    <li> <strong>space (opcional):</strong> quantidade de espaços usados para indentar o texto, deixando o resultado mais fácil de ler. </li>
+  </ul>
+
+  <h3>Texto mais legível</h3>
+
+  <pre>
+const pessoa = { nome: "Ana", idade: 20 };
+
+console.log(JSON.stringify(pessoa, null, 2));
+
+// Resultado:
+// {
+//   "nome": "Ana",
+//   "idade": 20
+// }
+  </pre>
+
+  <h3>O que acontece com valores que o JSON não suporta</h3>
+
+<ul>
+    <li> <code>undefined</code>, funções e símbolos são omitidos nos objetos (e viram <code>null</code> dentro de arrays). </li>
+    <li> <code>NaN</code> e <code>Infinity</code> viram <code>null</code>. </li>
+    <li> Datas viram texto, em um formato padronizado. </li>
+</ul>
+
+  <pre>
+JSON.stringify({ a: undefined, c: NaN, d: 1 });
+// Resultado: {"c":null,"d":1}
+  </pre>
+
+  <h3>Relação com os outros conceitos</h3>
+
+  <p>
+    O stringify depende dos <strong>valores</strong> que o JSON aceita: o que
+    não é suportado é omitido ou convertido. O texto que ele gera segue a
+    <strong>sintaxe</strong> do JSON, e por isso pode ser lido de volta pelo
+    <code>JSON.parse()</code>, que faz o caminho inverso (texto para objeto).
+  </p>
+
+  <h3>Uso comum</h3>
+
+  <p>
+    O navegador usa o stringify para enviar dados a uma API e o parse para
+    transformar a resposta em objeto. O mesmo vale para guardar dados no
+    <code>localStorage</code>, que só aceita texto.
+  </p>
+
+</body>
+</html>

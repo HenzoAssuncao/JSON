@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  
+  <meta charset="UTF-8">
+  <title>JSON Values</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <nav>
+    <a href="index.html">JSON</a>
+    <a href="syntax.html">JSON Syntax</a>
+    <a href="values.html" class="atual">JSON Values</a>
+    <a href="parse.html">JSON Parse</a>
+    <a href="stringify.html">JSON Stringify</a>
+    <a href="fontes.html">Fontes</a>
+  </nav>
+
+  <h2>JSON Values</h2>
+
+  <p>
+    Cada item à direita dos dois-pontos, ou dentro de um array, é um valor.
+    O JSON aceita exatamente seis tipos:
+  </p>
+
+<ul>
+    
+    <li>
+      <strong>string:</strong> texto entre aspas duplas, como
+      <code>"olá"</code>. Aceita caracteres especiais com barra invertida,
+      como <code>\n</code> (quebra de linha).
+    </li>
+    
+    <li>
+      <strong>number:</strong> números como <code>42</code>,
+      <code>3.14</code> e <code>-7</code>. Não aceita hexadecimal, zeros à
+      esquerda, <code>NaN</code> nem <code>Infinity</code>.
+    </li>
+    
+    <li> <strong>boolean:</strong> <code>true</code> ou <code>false</code>, sempre em minúsculas. </li>
+    
+    <li> <strong>null:</strong> <code>null</code>, que representa a ausência intencional de valor. </li>
+    
+    <li> <strong>object:</strong> um objeto dentro de chaves, como <code>{"a": 1}</code>. Pode conter qualquer outro valor. </li>
+    
+    <li>
+      <strong>array:</strong> uma lista dentro de colchetes, como
+      <code>[1, "dois", true]</code>. Os itens não precisam ser do mesmo tipo.
+    </li>
+  
+</ul>
+
+  <h3>Valores aninhados</h3>
+
+  <p>
+    Objetos e arrays podem ficar um dentro do outro, o que permite descrever
+    dados mais complexos:
+  </p>
+
+  <pre>
+{
+  "aluno": {
+    "nome": "Ana",
+    "ativo": true,
+    "apelido": null
+  },
+  "notas": [8.5, 9, 7.25]
+}
+  </pre>
+
+  <h3>O que não é um valor JSON</h3>
+
+  <p>
+    Ficam de fora: <code>undefined</code>, funções e comentários. Datas
+    também não existem como tipo próprio e são escritas como texto.
+  </p>
+
+</body>
+</html>

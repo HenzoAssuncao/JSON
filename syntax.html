@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> JSON Syntax (sintaxe) </title>
+    <link rel="stylesheet" href="style.css">
+
+ </head>
+
+ <body>
+     
+ <nav>
+    <a href="index.html">JSON</a>
+    <a href="syntax.html" class="atual">JSON Syntax</a>
+    <a href="values.html">JSON Values</a>
+    <a href="parse.html">JSON Parse</a>
+    <a href="stringify.html">JSON Stringify</a>
+    <a href="fontes.html">Fontes</a>
+ </nav>
+
+    <p>
+    A sintaxe é o conjunto de regras que um texto precisa seguir para ser um
+    JSON válido. Ela se apoia em duas estruturas:
+  </p>
+
+  <ul>
+    <li> <strong>Objeto:</strong> coleção de pares <code>"nome": valor</code> entre chaves <code>{ }</code>, separados por vírgula. </li>
+    <li> <strong>Array:</strong> lista ordenada de valores entre colchetes <code>[ ]</code>, separados por vírgula. </li>
+  </ul>
+
+  <pre>
+{
+  "nome": "Ana",
+  "idade": 20,
+  "linguagens": ["HTML", "CSS", "JavaScript"]
+}
+  </pre>
+
+  <h3>Regras principais</h3>
+
+  <ul>
+    <li> Os nomes (chaves) são sempre strings entre aspas duplas. </li>
+    <li> Aspas simples não são aceitas. </li>
+    <li> Vírgula sobrando após o último item (trailing comma) é erro. </li>
+    <li> Comentários não existem em JSON. </li>
+    <li> Espaços, tabs e quebras de linha podem aparecer entre os elementos sem alterar o significado. </li>
+  </ul>
+
+  <p>
+    <strong>JSON não é igual a objeto JavaScript.</strong> Ele se baseia na
+    sintaxe do JavaScript, mas é mais restrito. Em JS você pode escrever
+    <code>{nome: 'Ana'}</code>; em JSON isso é inválido.
+  </p>
+
+</body>
+</html>
+</body>
+</html>
